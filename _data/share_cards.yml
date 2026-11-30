@@ -1,0 +1,12 @@
+# The share card for each post whose page has no share image of its own (no
+# `image:`, and not an artwork showing its lead image): the post's slug, then
+# the card's path on the media host (media-url.html). Cards are 1200×630. A
+# changed card takes a new file name (share-card-v2.jpg, …), since the media
+# host caches each file for a year.
+the-caver: images/the-caver/share-card.jpg
+dulled-moons: images/dulled-moons/share-card.jpg
+the-story-of-the-counterfeiter: images/the-story-of-the-counterfeiter/share-card.jpg
+the-man-whose-face-began-to-drip: images/the-man-whose-face-began-to-drip/share-card.jpg
+i-am-not-creative-an-open-letter: images/i-am-not-creative-an-open-letter/share-card.jpg
+all-we-can-do-is-go-out-into-the-sea: images/all-we-can-do-is-go-out-into-the-sea/share-card.jpg
+when-darkness-surrounds: images/when-darkness-surrounds/share-card.jpg

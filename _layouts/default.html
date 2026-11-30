@@ -101,10 +101,15 @@
     writes the image tags itself when `image:` is set.) Not on a gated post
     (`content_warning: true`): the piece is behind the warning, so a link
     preview shouldn't show it. An `image:` set by hand still shows.
+    Any other post with no share image of its own uses its share card, if
+    _data/share_cards.yml lists one: a 1200×630 picture of its title on the
+    site's jar label, from the media host, also as the large card.
   {%- endcomment -%}
   {%- assign card_art = false -%}
   {%- if page.format == "artwork" and page.image == nil and page.images.first.src and page.content_warning != true -%}{%- assign card_art = true -%}{%- endif -%}
-  {%- if card_art -%}
+  {%- assign card_post = nil -%}
+  {%- if page.collection == "posts" and page.image == nil and card_art == false -%}{%- assign card_post = site.data.share_cards[page.slug] -%}{%- endif -%}
+  {%- if card_art or card_post -%}
     {%- assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' -%}
   {%- endif %}
   {{ seo_tags }}
@@ -118,6 +123,16 @@
   <meta property="og:image:alt" content="{{ page.images.first.alt | escape }}">
   <meta name="twitter:image" content="{{ mu_abs }}">
   <meta name="twitter:image:alt" content="{{ page.images.first.alt | escape }}">
+  {%- endif %}
+  {%- if card_post %}
+  {%- include media-url.html src=card_post %}
+  {%- capture card_alt %}{{ page.title }}, on a jar label on red gingham, from the kitchen of plainwithcheese{% endcapture %}
+  <meta property="og:image" content="{{ mu_abs }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ card_alt | escape }}">
+  <meta name="twitter:image" content="{{ mu_abs }}">
+  <meta name="twitter:image:alt" content="{{ card_alt | escape }}">
   {%- endif %}
   {%- comment -%} `noindex: true` keeps a page out of search results (with `sitemap: false`, out of the sitemap too): the empty /series/, /anthologies/ and /menu/build-your-own/ until they have content. {%- endcomment -%}
   {%- if page.noindex %}
