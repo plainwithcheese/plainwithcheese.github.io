@@ -47,6 +47,9 @@ url: "https://plainwithcheese.com"
 # Every build runs in UTC, here and on GitHub, so dates and timestamps
 # (pages, the feed, the sitemap) are the same on every machine.
 timezone: Etc/UTC
+# A post dated later than the build stays unpublished until a build on or
+# after its date. That's also the default; it's set here so it's explicit.
+future: false
 
 # The media host: images, audio and PDFs that don't live in the repo (a
 # Cloudflare R2 bucket with a folder per kind and post: images/<slug>/,
