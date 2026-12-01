@@ -1,0 +1,15 @@
+{%- comment -%}
+  A share card's link-preview tags: og:image with its size (1200×630) and alt
+  text, and twitter:image. The layout that includes it also switches
+  jekyll-seo-tag's twitter:card to the large one. default.html uses it for a
+  post's card and for the site card, and home.html for the site card.
+  Params: src — the card's path on the media host (media-url.html)
+          alt — its alt text
+{%- endcomment -%}
+{%- include media-url.html src=include.src %}
+  <meta property="og:image" content="{{ mu_abs }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ include.alt | escape }}">
+  <meta name="twitter:image" content="{{ mu_abs }}">
+  <meta name="twitter:image:alt" content="{{ include.alt | escape }}">

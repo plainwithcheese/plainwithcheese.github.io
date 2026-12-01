@@ -103,13 +103,18 @@
     preview shouldn't show it. An `image:` set by hand still shows.
     Any other post with no share image of its own uses its share card, if
     _data/share_cards.yml lists one: a 1200×630 picture of its title on the
-    site's jar label, from the media host, also as the large card.
+    site's jar label, from the media host, also as the large card. Every
+    other page with no picture of its own (home, About, the menus, a post
+    whose card isn't listed yet) uses the site card, `share_card` in
+    _config.yml, the same way (share-card-meta.html writes the tags).
   {%- endcomment -%}
   {%- assign card_art = false -%}
   {%- if page.format == "artwork" and page.image == nil and page.images.first.src and page.content_warning != true -%}{%- assign card_art = true -%}{%- endif -%}
   {%- assign card_post = nil -%}
   {%- if page.collection == "posts" and page.image == nil and card_art == false -%}{%- assign card_post = site.data.share_cards[page.slug] -%}{%- endif -%}
-  {%- if card_art or card_post -%}
+  {%- assign card_site = nil -%}
+  {%- if page.image == nil and card_art == false and card_post == nil -%}{%- assign card_site = site.share_card.src -%}{%- endif -%}
+  {%- if card_art or card_post or card_site -%}
     {%- assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' -%}
   {%- endif %}
   {{ seo_tags }}
@@ -125,14 +130,10 @@
   <meta name="twitter:image:alt" content="{{ page.images.first.alt | escape }}">
   {%- endif %}
   {%- if card_post %}
-  {%- include media-url.html src=card_post %}
   {%- capture card_alt %}{{ page.title }}, on a jar label on red gingham, from the kitchen of plainwithcheese{% endcapture %}
-  <meta property="og:image" content="{{ mu_abs }}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ card_alt | escape }}">
-  <meta name="twitter:image" content="{{ mu_abs }}">
-  <meta name="twitter:image:alt" content="{{ card_alt | escape }}">
+  {%- include share-card-meta.html src=card_post alt=card_alt %}
+  {%- elsif card_site %}
+  {%- include share-card-meta.html src=card_site alt=site.share_card.alt %}
   {%- endif %}
   {%- comment -%} `noindex: true` keeps a page out of search results (with `sitemap: false`, out of the sitemap too): the empty /series/, /anthologies/ and /menu/build-your-own/ until they have content. {%- endcomment -%}
   {%- if page.noindex %}

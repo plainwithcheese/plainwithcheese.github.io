@@ -13,8 +13,15 @@
   <link rel="preload" href="{{ '/assets/fonts/source-serif-4/source-serif-4-opsz-wght.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/im-fell-dw-pica-sc/im-fell-dw-pica-sc-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  {%- comment -%} The page's own <title> is above ("Title · plainwithcheese"); title=false stops jekyll-seo-tag adding a second. {%- endcomment %}
-  {%- seo title=false -%}
+  {%- comment -%} The page's own <title> is above ("Title · plainwithcheese"); title=false stops jekyll-seo-tag adding a second. The link preview's picture is the site card (`share_card` in _config.yml), as the large card, as on other pages with no picture of their own (default.html). {%- endcomment %}
+  {%- capture seo_tags %}{% seo title=false %}{% endcapture -%}
+  {%- if site.share_card.src -%}
+    {%- assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' -%}
+  {%- endif %}
+  {{ seo_tags }}
+  {%- if site.share_card.src %}
+  {%- include share-card-meta.html src=site.share_card.src alt=site.share_card.alt %}
+  {%- endif %}
   {%- feed_meta -%}
 </head>
 <body data-palette="diner"{% if site.home_checker_bands %} data-checker-bands{% endif %}>

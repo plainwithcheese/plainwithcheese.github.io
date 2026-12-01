@@ -58,6 +58,13 @@ future: false
 # used as is (only on this host), and a path without the "/" is on this host
 # (_includes/media-url.html). A production build fails unless it's https.
 media_url: https://media.plainwithcheese.com
+# The site card: the link-preview picture for any page with no picture of its
+# own (home, About, the menus), 1200×630: its path on the media host and its
+# alt text (_includes/share-card-meta.html). A changed card takes a new file
+# name (share-card-v2.jpg, …), since the media host caches each file for a year.
+share_card:
+  src: images/site/share-card.jpg
+  alt: "House-made stories, verse & sundries, on a jar label on red gingham, from the kitchen of plainwithcheese"
 baseurl: ""
 
 # Permalinks: /:slug — no date prefix, no /posts/ subfolder, no category in path.
