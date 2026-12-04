@@ -5,7 +5,8 @@
   <script>try{var t=localStorage.getItem("pwc-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title }}</title>
+  {%- comment -%} The tab title: the site's name, then its tagline (`description` in _config.yml), with the site's own " · ". {%- endcomment %}
+  <title>{{ site.title }} · {{ site.description | escape }}</title>
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
@@ -13,7 +14,7 @@
   <link rel="preload" href="{{ '/assets/fonts/source-serif-4/source-serif-4-opsz-wght.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/im-fell-dw-pica-sc/im-fell-dw-pica-sc-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  {%- comment -%} The page's own <title> is above ("Title · plainwithcheese"); title=false stops jekyll-seo-tag adding a second. The link preview's picture is the site card (`share_card` in _config.yml), as the large card, as on other pages with no picture of their own (default.html). {%- endcomment %}
+  {%- comment -%} The page's own <title> is above; title=false stops jekyll-seo-tag adding a second. The link preview's picture is the site card (`share_card` in _config.yml), as the large card, as on other pages with no picture of their own (default.html). {%- endcomment %}
   {%- capture seo_tags %}{% seo title=false %}{% endcapture -%}
   {%- if site.share_card.src -%}
     {%- assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' -%}
